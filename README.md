@@ -21,3 +21,9 @@ Tests the agent's outputs and tool execution
 
 ### System Architetcure
 ![alt text](image-1.png)
+
+
+
+### steps
+python -m venv venv
+venv\Scripts\activate
