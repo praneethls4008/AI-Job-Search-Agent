@@ -1,0 +1,60 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    user: "1000:1000"               # Runs as non-root user (never root)
+    read_only: true                 # Container root filesystem is read-only
+    cap_drop:
+      - ALL                         # Drops all Linux kernel capabilities
+    security_opt:
+      - no-new-privileges:true      # Prevents privilege escalation
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m   # Writable scratch space in RAM only
+    volumes:
+      - ollama_data:/home/ollama/.ollama  # Only access to isolated named volume (no C:\ bind mounts)
+    environment:
+      - HOME=/home/ollama
+      - OLLAMA_MODELS=/home/ollama/.ollama/models
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+      - OLLAMA_KEEP_ALIVE=2m
+      - OLLAMA_MAX_LOADED_MODELS=1
+    networks:
+      - ollama_offline
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  ollama-local-proxy:
+    image: alpine/socat:latest
+    container_name: ollama-local-proxy
+    restart: unless-stopped
+    user: "65534:65534"             # Runs as unprivileged 'nobody' user
+    read_only: true                 # Read-only filesystem
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command: TCP-LISTEN:11434,fork,reuseaddr TCP:ollama:11434
+    ports:
+      - "127.0.0.1:11434:11434"
+    depends_on:
+      - ollama
+    networks:
+      - ollama_offline
+      - host_access
+
+volumes:
+  ollama_data:
+    external: true
+
+networks:
+  ollama_offline:
+    driver: bridge
+    internal: true                  # Blocks all internet access for Ollama
+  host_access:
+    driver: bridge                  # Localhost-only port forwarding

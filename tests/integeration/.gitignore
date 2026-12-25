@@ -1,0 +1,133 @@
+```gitignore
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+develop-eggs/
+.installed.cfg
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ==========================================
+# IDEs and Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.code-workspace
+
+# ==========================================
+# Pytest
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+*.cover
+.pytest_tmp/
+
+# ==========================================
+# DeepEval
+# ==========================================
+.deepeval/
+.confident/
+deepeval-cache/
+deepeval_results/
+evaluation_results/
+*.deepeval
+
+# ==========================================
+# Playwright
+# ==========================================
+playwright-report/
+playwright/.cache/
+blob-report/
+test-results/
+screenshots/
+videos/
+traces/
+*.webm
+
+# ==========================================
+# Logs
+# ==========================================
+logs/
+*.log
+log/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Database and Local Storage
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+data/local/
+storage/
+
+# ==========================================
+# Job Search Scraping Output
+# ==========================================
+scraped_jobs/
+downloads/
+artifacts/
+debug/
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Type Checking and Linting
+# ==========================================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ==========================================
+# Docker
+# ==========================================
+.docker/
+
+# ==========================================
+# OS-specific
+# ==========================================
+$RECYCLE.BIN/
