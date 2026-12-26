@@ -131,3 +131,18 @@ debug/
 # OS-specific
 # ==========================================
 $RECYCLE.BIN/
+
+
+# Google Playwright browser profile
+google_profile/
+
+# Scraped job data
+data/scraped_jobs.json
+data/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+screenshots/
+videos/
+traces/

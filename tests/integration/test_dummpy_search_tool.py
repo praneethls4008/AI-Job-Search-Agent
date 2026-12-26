@@ -1,6 +1,6 @@
 import pytest
 
-from app.agents.job_search_agent import run_job_search
+from app.agents.dummy_job_search_agent import run_job_search
 
 
 @pytest.mark.asyncio
